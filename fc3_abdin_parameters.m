@@ -12,7 +12,6 @@ FC_param.F    = 96485;       % Faraday constant [C/mol]
 FC_param.Tref = 298.15;      % Reference temperature [K] (25 degC)
 FC_param.Pref = 1.0;         % Reference pressure [atm]
 FC_param.E0rev= 1.229;       % Standard reversible potential [V] at 298.15 K
-FC_param.dEdT = -0.9e-3;     % Temperature coefficient of reversible voltage [V/K]
 
 % Molar Masses [g/mol]
 FC_param.MH2  = 2.016;
@@ -33,9 +32,9 @@ FC_param.eps_por   = 0.3;          % Electrode porosity [-]
 FC_param.xi_tort   = 4.0;          % Electrode tortuosity [-]
 
 % Fitted Model Parameters 
-p1 = 1.7320e-04;                   % Reference exchange current density anode i0_an_ref [A/cm^2]
-p2 = 1.0000e-11;                   % Reference exchange current density cathode i0_cat_ref [A/cm^2]
-p3 = 0.0141;                       % Anode Tafel slope [V]
+p1 = 1.0000e-04;                   % Reference exchange current density anode i0_an_ref [A/cm^2]
+p2 = 5.0000e-10;                   % Reference exchange current density cathode i0_cat_ref [A/cm^2]
+p3 = 0.0500;                       % Anode Tafel slope [V]
 p4 = 0.0100;                       % Cathode Tafel slope [V]
 FC_param.gamma_M   = 47.0;         % Surface roughness factor [-]
 
@@ -43,11 +42,11 @@ FC_param.gamma_M   = 47.0;         % Surface roughness factor [-]
 FC_param.Ncell     = 30;           % Number of cells in stack (from H-500XP manual)
 
 % Default Operating Conditions
-FC_param.T         = 308.15;       % Operating temperature [K] (35 degC nominal, max 65 degC in manual)
+FC_param.T         = 318.15;       % Operating temperature [K] (45 degC nominal, max 65 degC in manual)
 FC_param.Pan_nom   = 1.493;        % Nominal anode pressure [atm] (0.5 bar gauge / 1.513 bar abs, H-500XP manual)
 FC_param.Pcat      = 1.493;        % Cathode pressure [atm]
-FC_param.phi_an    = 0.30;         % Anode relative humidity (0 to 1)
-FC_param.phi_cat   = 0.30;         % Cathode relative humidity (0 to 1)
+FC_param.phi_an    = 0.95;         % Anode relative humidity (0 to 1)
+FC_param.phi_cat   = 0.35;         % Cathode relative humidity (0 to 1)
 
 % Effective Diffusion Coefficients
 s_H2  = 2.827; s_O2 = 3.467; s_H2O = 2.641;
@@ -106,7 +105,7 @@ env_yO2      = 0.21;    % [-] Oxygen fraction in air
 Stack_Pressure = 0.05;  % [MPa] 0.5 bar relative gauge setpoint
 
 %% 3. Simulation & Experimental Reference Data
-Tsim = 1400;            % [s] Total simulation duration
+Tsim = 600;            % [s] Total simulation duration
 if exist('voltage.csv', 'file') && exist('power.csv', 'file')
     voltage_data = readmatrix('voltage.csv');
     power_data   = readmatrix('power.csv');

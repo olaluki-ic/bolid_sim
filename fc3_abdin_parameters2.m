@@ -33,9 +33,9 @@ FC_param.eps_por   = 0.3;          % Electrode porosity [-]
 FC_param.xi_tort   = 4.0;          % Electrode tortuosity [-]
 
 % Fitted Model Parameters
-p1 = 1.7320e-04;                   % Reference exchange current density anode i0_an_ref [A/cm^2]
-p2 = 1.0000e-11;                   % Reference exchange current density cathode i0_cat_ref [A/cm^2]
-p3 = 0.0141;                       % Anode Tafel slope [V]
+p1 = 1.0000e-04;                   % Reference exchange current density anode i0_an_ref [A/cm^2]
+p2 = 5.0000e-10;                   % Reference exchange current density cathode i0_cat_ref [A/cm^2]
+p3 = 0.0500;                       % Anode Tafel slope [V]
 p4 = 0.0100;                       % Cathode Tafel slope [V]
 FC_param.gamma_M   = 47.0;         % Surface roughness factor [-]
 
@@ -43,7 +43,7 @@ FC_param.gamma_M   = 47.0;         % Surface roughness factor [-]
 FC_param.Ncell     = 30;           % Number of cells in stack (from H-500XP manual)
 
 % Default Operating Conditions
-FC_param.T         = 308.15;       % Operating temperature [K] (35 degC nominal, max 65 degC in manual)
+FC_param.T         = 318.15;       % Operating temperature [K] (45 degC nominal, max 65 degC in manual)
 FC_param.Pan_nom   = 1.493;        % Nominal anode pressure [atm] (0.5 bar gauge / 1.513 bar abs, H-500XP manual)
 FC_param.Pcat      = 1.493;        % Cathode pressure [atm]
 FC_param.phi_an    = 0.10;         % Anode relative humidity (0 to 1)
